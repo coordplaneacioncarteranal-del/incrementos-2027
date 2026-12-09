@@ -5,7 +5,7 @@ import json
 import os
 
 ods_path = r"C:\Users\Coord Planeación\.gemini\antigravity\scratch\incrementos-2027\data\INCREMENTOS_2027.ods"
-out_path = r"C:\Users\Coord Planeación\.gemini\antigravity\scratch\incrementos-2027\public\data\contracts.json"
+out_path = r"C:\Users\Coord Planeación\.gemini\antigravity\scratch\incrementos-2027\docs\data\contracts.json"
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
 ns_t = "{urn:oasis:names:tc:opendocument:xmlns:table:1.0}"

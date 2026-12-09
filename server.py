@@ -4,7 +4,7 @@ import gzip
 import os
 
 PORT = 8765
-PUBLIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
+PUBLIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")
 
 class GzipHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
