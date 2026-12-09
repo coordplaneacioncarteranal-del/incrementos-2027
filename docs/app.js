@@ -86,49 +86,6 @@ const OBJECTIONS = [
   }
 ];
 
-const TRAINER_SCENARIOS = [
-  {
-    tag: "Afiliación Sep–Dic 2026",
-    quote: "Cliente: 'Me afilié en octubre de 2026 y me dicen que en enero me sube la cuota. ¿Eso es verdad?'",
-    options: [
-      { text: "Decirle que sí sube 10% automático y cobrarle de una vez.", correct: false },
-      { text: "Explicarle que las afiliaciones entre septiembre y diciembre de 2026 no están en el incremento automático, y validar con Cartera si aplica algún ajuste.", correct: true },
-      { text: "Bajarle la cuota manualmente en el sistema para que no se moleste.", correct: false }
-    ],
-    feedback: "Correcto: Las afiliaciones de sep–dic 2026 no entran en el incremento automático (aunque pueden revisarse según gestión y condiciones con Cartera)."
-  },
-  {
-    tag: "Solicitud de Descuento",
-    quote: "Cliente: 'Si no me dejan la cuota igual que en 2026, cancelo hoy mismo. ¡Bájemela ya!'",
-    options: [
-      { text: "Disminuir el valor en el recaudo para no perder al cliente.", correct: false },
-      { text: "Explicar que no es posible disminuir la cuota por iniciativa propia; todo ajuste requiere aval de Cartera y autorización de Alejandro Hincapié.", correct: true },
-      { text: "Prometerle que el próximo mes le devolvemos la diferencia.", correct: false }
-    ],
-    feedback: "Correcto: Las cuotas deben recaudarse por el valor del sistema. Ningún asesor puede disminuirlas sin aval de Cartera y autorización de Alejandro Hincapié."
-  },
-  {
-    tag: "Pago Anticipado Diciembre",
-    quote: "Cliente: 'Quiero pagar todo el año 2027 ahora en diciembre para que me cobren con la tarifa vieja.'",
-    options: [
-      { text: "Informar que para pagos anticipados de semestres y anualidades en diciembre ya aplica la base de incrementos 2027.", correct: true },
-      { text: "Aceptar el pago con la tarifa 2026 porque aún no es 1.º de enero.", correct: false },
-      { text: "Decirle que no recibimos pagos anticipados en diciembre.", correct: false }
-    ],
-    feedback: "Correcto: La nota oficial establece que aplica la base de incrementos para pagos de semestres y anualidades realizados anticipadamente en diciembre."
-  },
-  {
-    tag: "Cálculo Jardines / Masivos",
-    quote: "Un contrato de Jardines (Masivos) no aparece en la base y su cuota actual es de $60.000. ¿Qué % le corresponde?",
-    options: [
-      { text: "10,00%", correct: false },
-      { text: "6,00% (rango $50.000 a < $100.000)", correct: true },
-      { text: "7,00%", correct: false }
-    ],
-    feedback: "Correcto: En Programas Masivos (Jardines), el rango $50.000 < $100.000 tiene un incremento del 6,00% ($63.600)."
-  }
-];
-
 let contractsDB = null;
 let contractKeys = [];
 let currentProgram = "masivos";
@@ -138,10 +95,6 @@ let activeContext = {
   after: 33000,
   pct: 10
 };
-let trainerIndex = 0;
-let trainerCorrect = 0;
-let trainerTotal = 0;
-let trainerAnswered = false;
 
 const fmtCOP = (n) => "$" + Math.round(n).toLocaleString("es-CO");
 
@@ -340,20 +293,6 @@ function renderObjections() {
     .join("");
 }
 
-// Trainer
-function renderTrainer() {
-  const sc = TRAINER_SCENARIOS[trainerIndex % TRAINER_SCENARIOS.length];
-  trainerAnswered = false;
-  document.getElementById("tr-tag").textContent = sc.tag;
-  document.getElementById("tr-quote").textContent = sc.quote;
-  document.getElementById("tr-feedback").classList.add("hidden");
-
-  const optsEl = document.getElementById("tr-options");
-  optsEl.innerHTML = sc.options
-    .map((opt, idx) => `<button type="button" class="tr-opt" data-idx="${idx}">${opt.text}</button>`)
-    .join("");
-}
-
 // Tabs
 function switchTab(tabName) {
   document.querySelectorAll(".tab").forEach((t) => {
@@ -369,7 +308,6 @@ document.addEventListener("DOMContentLoaded", () => {
   loadContracts();
   renderRateTable(-1);
   renderObjections();
-  renderTrainer();
 
   document.querySelectorAll(".tab").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -464,29 +402,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btn) copyText(btn.dataset.script);
   });
 
-  // Trainer
-  document.getElementById("tr-options").addEventListener("click", (e) => {
-    const btn = e.target.closest(".tr-opt");
-    if (!btn || trainerAnswered) return;
-    trainerAnswered = true;
-    const sc = TRAINER_SCENARIOS[trainerIndex % TRAINER_SCENARIOS.length];
-    const idx = parseInt(btn.dataset.idx, 10);
-    const chosen = sc.options[idx];
-    trainerTotal++;
-    if (chosen.correct) trainerCorrect++;
-    document.getElementById("trainer-score").textContent = `Aciertos: ${trainerCorrect} / ${trainerTotal}`;
-    btn.classList.add(chosen.correct ? "correct" : "wrong");
-    if (!chosen.correct) {
-      const rightIdx = sc.options.findIndex((o) => o.correct);
-      document.querySelectorAll(".tr-opt")[rightIdx].classList.add("correct");
-    }
-    const fb = document.getElementById("tr-feedback");
-    fb.textContent = sc.feedback;
-    fb.classList.remove("hidden");
-  });
-  document.getElementById("tr-next").addEventListener("click", () => {
-    trainerIndex++;
-    renderTrainer();
+  // Copy circular
+  document.getElementById("btn-copy-circular").addEventListener("click", () => {
+    const txt = document.getElementById("circular-full-text").innerText.trim();
+    copyText(txt);
   });
 
   // Modal

@@ -591,39 +591,24 @@ body {
   padding-top: 6px;
 }
 
-/* Trainer & Rules */
-.trainer-box { margin-top: 12px; }
-.trainer-scenario {
+/* Circular & Rules */
+.circular-box {
   background: var(--surface-alt);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 14px;
-  margin-bottom: 12px;
+  padding: 16px 18px;
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
-.tr-quote { font-size: 1rem; font-weight: 600; margin: 8px 0 0; }
-
-.tr-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-
-.tr-opt {
-  text-align: left;
-  padding: 11px 14px;
-  border: 1px solid var(--border);
-  background: #fff;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 0.9rem;
-}
-.tr-opt:hover { border-color: var(--primary); }
-.tr-opt.correct { background: var(--success-soft); border-color: var(--success); font-weight: 600; }
-.tr-opt.wrong { background: var(--danger-soft); border-color: var(--danger); }
-
-.tr-feedback {
-  padding: 11px 14px;
-  border-radius: 10px;
-  font-size: 0.88rem;
-  margin-bottom: 12px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+.circular-box p { margin: 0 0 10px; }
+.circular-box p:last-child { margin-bottom: 0; }
+.circular-box ul { margin: 0 0 12px; padding-left: 20px; }
+.circular-box li { margin-bottom: 8px; }
+.circular-note {
+  background: #fffbeb;
+  border-left: 4px solid var(--warn);
+  padding: 8px 12px;
+  border-radius: 6px;
 }
 
 .rules-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }

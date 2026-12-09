@@ -42,7 +42,7 @@
         🛡️ Manejo de Objeciones
       </button>
       <button class="tab" data-tab="trainer" role="tab" aria-selected="false">
-        🎯 Simulador Call Center &amp; Reglas
+        📋 Circular Oficial y Lineamientos
       </button>
     </nav>
 
@@ -249,24 +249,34 @@
       <div id="objections-grid" class="objections-grid"></div>
     </section>
 
-    <!-- TAB 3: SIMULADOR & REGLAS -->
+    <!-- TAB 3: CIRCULAR COMPLETA Y LINEAMIENTOS -->
     <section id="tab-trainer" class="tab-panel">
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <h2>🎯 Simulador Rápido de Objeciones</h2>
-            <span id="trainer-score" class="badge badge-teal">Aciertos: 0 / 0</span>
+            <h2>📄 Circular Completa · Incrementos 2027</h2>
+            <span class="badge badge-info">Texto Oficial</span>
           </div>
-          <p class="muted">Entrena al equipo de call center con escenarios reales antes de atender llamadas.</p>
-
-          <div id="trainer-box" class="trainer-box">
-            <div class="trainer-scenario">
-              <span class="badge badge-warn" id="tr-tag">Escenario</span>
-              <p id="tr-quote" class="tr-quote">—</p>
-            </div>
-            <div id="tr-options" class="tr-options"></div>
-            <div id="tr-feedback" class="tr-feedback hidden"></div>
-            <button id="tr-next" type="button" class="btn btn-primary">Siguiente escenario →</button>
+          <div id="circular-full-text" class="circular-box">
+            <p>Buenos días, espero que se encuentren muy bien.</p>
+            <p>
+              Les comparto la tabla <strong>autorizada</strong> de incrementos para 2027. Los nuevos valores se reflejarán en el software de la compañía a partir del <strong>1.º de enero de 2027</strong>. Para su aplicación, tengan en cuenta lo siguiente:
+            </p>
+            <ul>
+              <li>Las afiliaciones realizadas entre septiembre y diciembre de 2026 no están <strong>incluidas en el incremento automático</strong>. Esto no impide que se revise un posible ajuste, según la gestión y las condiciones de cada caso.</li>
+              <li>Cualquier <strong>ajuste de tarifa</strong>, independientemente de su motivo, deberá contar primero con el aval del Departamento de Cartera y ser autorizado por el coordinador nacional de cartera, <strong>Alejandro Hincapié</strong>.</li>
+              <li>Las cuotas deben recaudarse por el <strong>valor registrado en el sistema</strong>. Nadie debe disminuirlo por iniciativa propia. Si se detecta una diferencia, se revisará el caso y las responsabilidades de las personas que intervinieron, conforme a los procedimientos de la compañía.</li>
+            </ul>
+            <p>
+              Por favor, socialicen con el equipo del call center. Ante cualquier inquietud sobre una tarifa, consulten al Departamento de Cartera <strong>antes de registrar la novedad o informar un valor diferente al afiliado</strong>.
+            </p>
+            <p class="circular-note">
+              <strong>Nota:</strong> aplica la base <strong>de incrementos</strong> para los pagos de semestres y anualidades realizados durante el mes de <strong>diciembre</strong> de manera anticipada.
+            </p>
+            <p>Quedo atento a sus inquietudes.</p>
+          </div>
+          <div class="result-actions">
+            <button id="btn-copy-circular" type="button" class="btn btn-secondary">📋 Copiar circular completa</button>
           </div>
         </div>
 
