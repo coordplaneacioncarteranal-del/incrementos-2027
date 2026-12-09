@@ -31,17 +31,17 @@ const OBJECTIONS = [
     title: "“Está muy caro / ¿Por qué subió un {{PCT}}%?”",
     keywords: "caro subio mucho porcentaje alto dinero plata",
     script:
-      "Entiendo perfectamente su inquietud, señor(a). Si lo miramos en detalle, su cuota pasa de {{ANTES}} a {{DESPUES}}, es decir, un ajuste de {{DIFF_MES}} al mes, que equivale a apenas {{DIFF_DIA}} diarios. Este ajuste anual rige desde el 1.º de enero de 2027 y nos permite garantizar la continuidad total de su cobertura y la calidad del servicio sin reducir beneficios.",
+      "Lo entiendo perfectamente, señor(a). Si lo miramos en detalle, su cuota pasa de {{ANTES}} a {{DESPUES}}, es decir, sube {{DIFF_MES}} al mes, que son apenas {{DIFF_DIA}} diarios. Este ajuste empieza desde el 1.º de enero de 2027 y nos permite seguir cuidando a su familia con el mismo servicio de siempre y sin quitarle beneficios.",
     dont: "No prometer descuentos ni bajar la cuota en el sistema sin autorización."
   },
   {
     id: "sepdic",
     cat: "politica",
     tag: "Afiliación Reciente",
-    title: "“Me afilié hace poco (Sep–Dic 2026), ¿por qué me aplicaría?”",
+    title: "“Me afilié hace poco (Sep–Dic 2026), ¿por qué me subiría?”",
     keywords: "nuevo reciente septiembre octubre noviembre diciembre 2026 afilie",
     script:
-      "Permítame validar la fecha exacta de su afiliación. Por lineamiento oficial, las afiliaciones realizadas entre septiembre y diciembre de 2026 no están incluidas en el incremento automático del 2027. Si su contrato es de ese periodo y presenta alguna novedad, voy a escalar su caso al Departamento de Cartera para revisar las condiciones aplicables.",
+      "Permítame revisar la fecha en que se afilió. Las personas que se afiliaron entre septiembre y diciembre de 2026 no tienen este aumento automático. Si usted entró en esas fechas y ve algún cobro diferente, paso su caso a Cartera para que lo revisen y le den respuesta.",
     dont: "No modificar el valor manualmente; primero validar fecha y consultar con Cartera."
   },
   {
@@ -51,18 +51,18 @@ const OBJECTIONS = [
     title: "“En otro lado es más barato / Quiero cancelar el contrato”",
     keywords: "cancelar retirar competencia barato otro lado",
     script:
-      "Lamento que esté considerando retirarse. Antes de tomar esa decisión, recuerde que con su contrato actual usted conserva su antigüedad y cobertura activa sin periodos de carencia nuevos. El ajuste es de solo {{DIFF_DIA}} al día ({{DIFF_MES}} al mes) para proteger a su familia. Si hay una situación económica puntual, podemos consultar con Cartera si existe alguna alternativa aplicable.",
+      "Qué pena escuchar que piensa retirarse. Antes de hacerlo, tenga en cuenta que con su contrato actual usted no pierde la antigüedad ni los beneficios que ya tiene activos. El aumento es de solo {{DIFF_DIA}} al día ({{DIFF_MES}} al mes) para mantener protegida a su familia. Si está pasando por un momento difícil, podemos consultar con Cartera si hay alguna opción para ayudarle.",
     dont: "No ofrecer tarifas inferiores por iniciativa propia para retener."
   },
   {
     id: "diciembre",
     cat: "politica",
     tag: "Pago Anticipado",
-    title: "“Quiero pagar el semestre o anualidad en diciembre para evitar el alza”",
+    title: "“Quiero pagar el semestre o el año en diciembre para evitar la subida”",
     keywords: "diciembre anticipado semestre anualidad anual adelantar",
     script:
-      "Con gusto le explico cómo funciona: según la directriz vigente de la compañía, para los pagos anticipados de semestres y anualidades realizados durante el mes de diciembre ya aplica la base de incrementos de 2027. De esta forma, su pago queda al día con la tarifa actualizada ({{DESPUES}} mensuales como base).",
-    dont: "No liquidar semestres o anualidades anticipadas en diciembre con la tarifa 2026 sin la base de incremento."
+      "Con mucho gusto le explico: para los pagos adelantados de semestre o año completo que se hacen en diciembre, ya se cobra con la tarifa nueva de 2027 ({{DESPUES}} al mes como referencia). Así su contrato queda al día sin pendientes para el próximo año.",
+    dont: "No liquidar semestres o anualidades anticipadas en diciembre con la tarifa 2026 sin el incremento."
   },
   {
     id: "rebaja",
@@ -71,17 +71,17 @@ const OBJECTIONS = [
     title: "“Otro asesor me dijo otro valor / Exijo que me bajen la cuota”",
     keywords: "bajar descuento rebaja otro asesor diferente valor",
     script:
-      "Comprendo su solicitud y le pido disculpas si hubo alguna confusión previa. Por norma de auditoría, todas las cuotas deben recaudarse exactamente por el valor registrado en el sistema. Cualquier ajuste especial requiere validación previa del Departamento de Cartera y autorización del coordinador nacional de cartera, Alejandro Hincapié. Con gusto registro su consulta para que Cartera la revise.",
+      "Entiendo su molestia y le pido disculpas si antes le dieron otro dato. A nosotros nos exigen cobrar exactamente el valor que aparece en el sistema y no podemos bajarlo directamente. Cualquier cambio especial solo lo puede aprobar Cartera con autorización de la coordinación nacional (Alejandro Hincapié). Con gusto dejo la solicitud para que revisen su caso.",
     dont: "NUNCA disminuir la cuota por iniciativa propia; genera revisión de responsabilidades."
   },
   {
     id: "aviso",
     cat: "precio",
     tag: "Comunicación",
-    title: "“No me avisaron del incremento / No estoy de acuerdo”",
+    title: "“No me avisaron del aumento / No estoy de acuerdo”",
     keywords: "avisaron notificacion correo acuerdo ajuste anual",
     script:
-      "Agradezco que me lo comente. Los nuevos valores entran en vigencia en el software de la compañía a partir del 1.º de enero de 2027 y obedecen a la tabla autorizada según el rango de su cuota ({{ANTES}} → {{DESPUES}}). Esto asegura que su servicio y atención sigan operando con normalidad durante todo el 2027.",
+      "Gracias por decírmelo. Las tarifas nuevas empiezan a regir desde el 1.º de enero de 2027 y aplican según el valor que usted venía pagando ({{ANTES}} → {{DESPUES}}). Con ese ajuste garantizamos que su servicio siga funcionando con normalidad todo el 2027.",
     dont: "No confirmar valores distintos a los del sistema antes de consultar a Cartera."
   }
 ];
