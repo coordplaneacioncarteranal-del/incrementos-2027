@@ -319,6 +319,13 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     searchContract(input.value);
   });
+  document.getElementById("btn-clear-contract").addEventListener("click", () => {
+    input.value = "";
+    document.getElementById("suggestions").classList.add("hidden");
+    document.getElementById("contract-found").classList.add("hidden");
+    document.getElementById("contract-not-found").classList.add("hidden");
+    input.focus();
+  });
   input.addEventListener("input", () => updateSuggestions(input.value));
   document.getElementById("suggestions").addEventListener("click", (e) => {
     const item = e.target.closest(".suggestion-item");
