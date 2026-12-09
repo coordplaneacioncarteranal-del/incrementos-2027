@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incrementos 2027 · Consulta, Calculadora y Manejo de Objeciones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">2027</div>
+        <div>
+          <h1>Incrementos 2027 · Centro de Asesores</h1>
+          <p class="subtitle">Consulta oficial de contratos, calculadora Jardines/Masivos &amp; RM y manejo de objeciones</p>
+        </div>
+      </div>
+      <div class="status-group">
+        <span id="db-status" class="pill pill-loading">Cargando base de contratos...</span>
+        <span class="pill pill-date">Vigencia: 1.º ene 2027</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="policy-strip">
+    <div class="container policy-strip-inner">
+      <span class="policy-tag">⚠️ Regla de Cartera</span>
+      <span class="policy-text">
+        Recaudar siempre el valor del sistema. Ningún asesor puede disminuir tarifas por iniciativa propia. Todo ajuste requiere aval de <strong>Cartera</strong> y autorización de <strong>Alejandro Hincapié</strong>.
+      </span>
+      <button id="btn-open-policy" class="btn-link" type="button">Ver circular completa</button>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="lookup" role="tab" aria-selected="true">
+        🔍 Consulta y Calculadora
+      </button>
+      <button class="tab" data-tab="objections" role="tab" aria-selected="false">
+        🛡️ Manejo de Objeciones
+      </button>
+      <button class="tab" data-tab="trainer" role="tab" aria-selected="false">
+        🎯 Simulador Call Center &amp; Reglas
+      </button>
+    </nav>
+
+    <!-- TAB 1: CONSULTA Y CALCULADORA -->
+    <section id="tab-lookup" class="tab-panel active">
+      <div class="grid-2">
+        <!-- Buscador de Contratos -->
+        <div class="card">
+          <div class="card-header">
+            <h2>1. Buscar Contrato en Base Oficial</h2>
+            <span class="badge badge-info">195.134 contratos</span>
+          </div>
+          <p class="muted">Ingresa el <code>IDCONTRATO</code> para consultar la cuota 2026, el incremento y la cuota final 2027.</p>
+
+          <form id="search-form" class="search-box">
+            <input
+              id="contract-input"
+              type="text"
+              placeholder="Ej: JR000243, 821128, SC00123..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+          </form>
+
+          <div id="suggestions" class="suggestions hidden"></div>
+
+          <div class="quick-examples">
+            <span>Probar con:</span>
+            <button type="button" class="chip" data-sample="JR000243">JR000243</button>
+            <button type="button" class="chip" data-sample="JR002588">JR002588</button>
+            <button type="button" class="chip" data-sample="821128">821128</button>
+            <button type="button" class="chip" data-sample="746003">746003</button>
+            <button type="button" class="chip chip-warn" data-sample="99999999">No incluido</button>
+          </div>
+
+          <!-- Resultado encontrado -->
+          <div id="contract-found" class="result-card result-success hidden">
+            <div class="result-top">
+              <div>
+                <span class="badge badge-success">✓ Incluido en Base Oficial 2027</span>
+                <h3 id="res-id" class="res-title">—</h3>
+              </div>
+              <div class="res-pct-box">
+                <span class="res-pct-label">% Incremento</span>
+                <strong id="res-pct">—</strong>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric">
+                <span>Cuota Actual (2026)</span>
+                <strong id="res-cuota">$0</strong>
+              </div>
+              <div class="metric">
+                <span>Valor con Incremento</span>
+                <strong id="res-inc">$0</strong>
+              </div>
+              <div class="metric metric-highlight">
+                <span>Cuota Final 2027</span>
+                <strong id="res-final">$0</strong>
+              </div>
+            </div>
+
+            <div class="daily-anchor">
+              <div>
+                <strong>Argumento de impacto mínimo:</strong>
+                <span id="res-diff-text">Sube $0 al mes ($0 diarios).</span>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button id="btn-copy-contract" type="button" class="btn btn-secondary">📋 Copiar resumen</button>
+              <button id="btn-go-objections" type="button" class="btn btn-primary">🛡️ Manejar objeciones con este valor</button>
+            </div>
+          </div>
+
+          <!-- Resultado NO encontrado -->
+          <div id="contract-not-found" class="result-card result-warn hidden">
+            <div class="result-top">
+              <div>
+                <span class="badge badge-warn">! No encontrado en base automática</span>
+                <h3 id="notfound-id" class="res-title">—</h3>
+              </div>
+            </div>
+            <p class="warn-desc">
+              Este contrato no aparece en la base de incrementos automáticos 2027.
+            </p>
+            <ul class="warn-list">
+              <li><strong>¿Afiliación entre Sep y Dic 2026?</strong> No entra en el incremento automático, pero puede revisarse un posible ajuste según gestión y condiciones del caso.</li>
+              <li><strong>¿Necesitas estimar el incremento?</strong> Usa la calculadora de <strong>Jardines (Masivos)</strong> o <strong>RM</strong> a la derecha ingresando la cuota actual.</li>
+            </ul>
+            <div class="result-actions">
+              <button id="btn-focus-calc" type="button" class="btn btn-primary">🧮 Calcular manualmente ahora</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculadora Manual -->
+        <div class="card" id="calculator-card">
+          <div class="card-header">
+            <h2>2. Calculadora Manual (Si no está en base)</h2>
+            <span class="badge badge-teal">Tablas Oficiales</span>
+          </div>
+          <p class="muted">Selecciona el programa e ingresa la cuota actual para obtener el valor proyectado 2027.</p>
+
+          <div class="program-toggle" role="group" aria-label="Programa">
+            <button type="button" class="prog-btn active" data-program="masivos">
+              🌿 Jardines / Masivos
+            </button>
+            <button type="button" class="prog-btn" data-program="rm">
+              🏥 RM
+            </button>
+          </div>
+
+          <div class="calc-inputs">
+            <label for="calc-cuota">Cuota Actual ($ COP)</label>
+            <div class="input-currency">
+              <span>$</span>
+              <input id="calc-cuota" type="number" min="1" step="100" placeholder="Ej: 35000" />
+            </div>
+
+            <label class="checkbox-row">
+              <input id="calc-advance" type="checkbox" />
+              <span>Pago anticipado de semestre o anualidad en diciembre</span>
+            </label>
+          </div>
+
+          <div id="calc-advance-note" class="mini-alert hidden">
+            <strong>Nota oficial de diciembre:</strong> Aplica la base de incrementos para los pagos de semestres y anualidades realizados durante diciembre de manera anticipada.
+          </div>
+
+          <div id="calc-result" class="calc-result hidden">
+            <div class="calc-res-header">
+              <span id="calc-range-label" class="badge badge-teal">Rango: —</span>
+              <span id="calc-pct-badge" class="calc-pct">0%</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric">
+                <span>Cuota Actual</span>
+                <strong id="calc-out-base">$0</strong>
+              </div>
+              <div class="metric">
+                <span>Valor Exacto</span>
+                <strong id="calc-out-exact">$0</strong>
+              </div>
+              <div class="metric metric-highlight">
+                <span>Cuota Final Est. (Redondeo)</span>
+                <strong id="calc-out-final">$0</strong>
+              </div>
+            </div>
+            <div class="daily-anchor">
+              <span id="calc-diff-text">Diferencia: +$0/mes (+$0/día)</span>
+            </div>
+            <div class="result-actions">
+              <button id="btn-copy-calc" type="button" class="btn btn-secondary">📋 Copiar cálculo</button>
+              <button id="btn-calc-objections" type="button" class="btn btn-primary">🛡️ Usar en Objeciones</button>
+            </div>
+          </div>
+
+          <!-- Tabla de rangos -->
+          <div class="table-wrap">
+            <h4 id="table-title">Tabla Oficial: Programas Masivos (Jardines)</h4>
+            <table class="rate-table">
+              <thead>
+                <tr>
+                  <th>Rango de Cuota</th>
+                  <th>% Incremento</th>
+                </tr>
+              </thead>
+              <tbody id="rate-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MANEJO DE OBJECIONES -->
+    <section id="tab-objections" class="tab-panel">
+      <div class="context-banner">
+        <div>
+          <span class="context-label">Contexto activo para guiones:</span>
+          <strong id="obj-context-summary">Ejemplo base: $30.000 → $33.000 (+$3.000/mes · +$100/día)</strong>
+        </div>
+        <div class="context-controls">
+          <input id="ctx-before" type="number" placeholder="Cuota 2026" />
+          <span>→</span>
+          <input id="ctx-after" type="number" placeholder="Cuota 2027" />
+          <button id="btn-apply-ctx" type="button" class="btn btn-secondary btn-sm">Actualizar cifras</button>
+        </div>
+      </div>
+
+      <div class="obj-toolbar">
+        <input id="obj-search" type="text" placeholder="Filtrar objeción (ej: caro, nuevo, cancelar, diciembre, descuento)..." />
+        <div class="obj-filters">
+          <button type="button" class="chip active" data-cat="all">Todas</button>
+          <button type="button" class="chip" data-cat="precio">Precio / %</button>
+          <button type="button" class="chip" data-cat="politica">Política / Sep–Dic</button>
+          <button type="button" class="chip" data-cat="retencion">Retención / Cancelación</button>
+          <button type="button" class="chip" data-cat="cartera">Cartera / Descuentos</button>
+        </div>
+      </div>
+
+      <div id="objections-grid" class="objections-grid"></div>
+    </section>
+
+    <!-- TAB 3: SIMULADOR & REGLAS -->
+    <section id="tab-trainer" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>🎯 Simulador Rápido de Objeciones</h2>
+            <span id="trainer-score" class="badge badge-teal">Aciertos: 0 / 0</span>
+          </div>
+          <p class="muted">Entrena al equipo de call center con escenarios reales antes de atender llamadas.</p>
+
+          <div id="trainer-box" class="trainer-box">
+            <div class="trainer-scenario">
+              <span class="badge badge-warn" id="tr-tag">Escenario</span>
+              <p id="tr-quote" class="tr-quote">—</p>
+            </div>
+            <div id="tr-options" class="tr-options"></div>
+            <div id="tr-feedback" class="tr-feedback hidden"></div>
+            <button id="tr-next" type="button" class="btn btn-primary">Siguiente escenario →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>📋 Circular Oficial · Lineamientos 2027</h2>
+            <span class="badge badge-warn">Cumplimiento Obligatorio</span>
+          </div>
+          <div class="rules-list">
+            <div class="rule-item">
+              <span class="rule-num">1</span>
+              <div>
+                <strong>Vigencia en software: 1.º de enero de 2027</strong>
+                <p>Los nuevos valores se reflejarán automáticamente en el sistema de la compañía a partir de esa fecha.</p>
+              </div>
+            </div>
+            <div class="rule-item">
+              <span class="rule-num">2</span>
+              <div>
+                <strong>Afiliaciones Septiembre – Diciembre 2026</strong>
+                <p>No están incluidas en el incremento automático. Esto no impide revisar un posible ajuste según la gestión y condiciones de cada caso.</p>
+              </div>
+            </div>
+            <div class="rule-item">
+              <span class="rule-num">3</span>
+              <div>
+                <strong>Prohibido disminuir cuotas por iniciativa propia</strong>
+                <p>Las cuotas deben recaudarse por el valor registrado en el sistema. Si se detecta una diferencia, se revisará el caso y las responsabilidades de quienes intervinieron.</p>
+              </div>
+            </div>
+            <div class="rule-item">
+              <span class="rule-num">4</span>
+              <div>
+                <strong>Ruta de autorización de ajustes</strong>
+                <p>Cualquier ajuste de tarifa, sin importar su motivo, debe contar primero con el aval del <strong>Departamento de Cartera</strong> y ser autorizado por el coordinador nacional de cartera, <strong>Alejandro Hincapié</strong>.</p>
+              </div>
+            </div>
+            <div class="rule-item">
+              <span class="rule-num">5</span>
+              <div>
+                <strong>Pagos anticipados en diciembre</strong>
+                <p>Aplica la base de incrementos para los pagos de semestres y anualidades realizados durante el mes de diciembre de manera anticipada.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Circular -->
+  <div id="policy-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Lineamientos Oficiales · Incrementos 2027</h3>
+        <button id="btn-close-modal" type="button" class="btn-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Los nuevos valores se reflejarán en el software de la compañía a partir del <strong>1.º de enero de 2027</strong>:</p>
+        <ul>
+          <li>Las afiliaciones realizadas entre <strong>septiembre y diciembre de 2026</strong> no están incluidas en el incremento automático (no impide revisar un posible ajuste según gestión y condiciones).</li>
+          <li>Cualquier ajuste de tarifa, independientemente de su motivo, deberá contar primero con el aval del <strong>Departamento de Cartera</strong> y ser autorizado por el coordinador nacional de cartera, <strong>Alejandro Hincapié</strong>.</li>
+          <li>Las cuotas deben recaudarse por el <strong>valor registrado en el sistema</strong>. Nadie debe disminuirlo por iniciativa propia.</li>
+          <li>Ante cualquier inquietud sobre una tarifa, consultar al <strong>Departamento de Cartera</strong> antes de registrar la novedad o informar un valor diferente al afiliado.</li>
+          <li><strong>Nota:</strong> Aplica la base de incrementos para los pagos de semestres y anualidades realizados durante el mes de <strong>diciembre</strong> de manera anticipada.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">Copiado al portapapeles</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
