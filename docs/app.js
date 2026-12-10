@@ -25,6 +25,16 @@ const RATES = {
 
 const OBJECTIONS = [
   {
+    id: "apertura-funeraria",
+    cat: "precio",
+    tag: "Guion Principal · Apertura",
+    title: "Explicación general: ¿Por qué sube la cuota funeraria en enero de 2027?",
+    keywords: "apertura explicacion cuota funeraria flores carrozas bovedas cremacion religiosos",
+    script:
+      "Señor(a), queremos informarle que a partir de enero de 2027 su cuota funeraria tendrá una actualización anual. Esto se debe a que los costos necesarios para prestar los servicios funerarios también aumentan cada año, como los servicios religiosos, las flores, el transporte de las carrozas, las bóvedas y los procesos de cremación, entre otros.\n\nEsta actualización nos permite mantener la prestación de nuestros servicios y continuar brindándole el respaldo y acompañamiento que usted y su familia necesitan en esos momentos difíciles.",
+    dont: "Informar siempre el valor exacto registrado en el sistema ({{ANTES}} → {{DESPUES}})."
+  },
+  {
     id: "caro",
     cat: "precio",
     tag: "Precio / Porcentaje",
